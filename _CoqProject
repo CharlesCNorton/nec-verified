@@ -1,2 +1,3 @@
 -Q . NEC
+-arg -w -arg -comment-terminator-in-string
 nec.v

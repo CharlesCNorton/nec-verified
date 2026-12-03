@@ -16,7 +16,7 @@ all: nec.vo
 
 # Compiling nec.v also writes the extraction, nec.ml and nec.mli.
 nec.vo: nec.v
-	$(ROCQ) compile -Q . NEC nec.v > build.log 2>&1 || (cat build.log; exit 1)
+	$(ROCQ) compile -w -comment-terminator-in-string -Q . NEC nec.v > build.log 2>&1 || (cat build.log; exit 1)
 	@if [ -s build.log ]; then cat build.log; exit 1; fi
 
 # rocqchk re-checks every proof term with a separate kernel and prints the

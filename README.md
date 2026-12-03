@@ -26,10 +26,10 @@ The file is divided into numbered sections of one or more modules each. The tabl
 
 ## Building
 
-The file needs Rocq 9.0 and loads only the standard library; the extraction test also needs OCaml. One command compiles it and writes the extraction next to it as `nec.ml` and `nec.mli`:
+The file needs Rocq 9.0 and loads only the standard library; the extraction test also needs OCaml. One command compiles it and writes the extraction next to it as `nec.ml` and `nec.mli`; the warning flag turns off the lexer's notice about the quotation in the bookplate:
 
 ```
-rocq compile -Q . NEC nec.v
+rocq compile -w -comment-terminator-in-string -Q . NEC nec.v
 ```
 
 With GNU make, `make` does the same and fails on any compiler output, `make check` runs the proof checker, `make test` runs the OCaml test, and `make ci` runs all three. The tools are taken from `PATH` unless `ROCQ`, `ROCQCHK`, `OCAMLC` and `OCAMLRUN` are set.
